@@ -1,0 +1,14 @@
+# Build output
+bin/
+*.class
+
+# Eclipse
+.settings/
+.classpath.bak
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+*.iml
