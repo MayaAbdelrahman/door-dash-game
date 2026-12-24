@@ -2,6 +2,8 @@
 
 A two-player JavaFX board game built on a custom Java game engine. Two monsters — one **Scarer**, one **Laugher** — race across a 100-cell board, collecting energy and using power cards, with the goal of reaching their team's door with the most energy before their opponent does.
 
+Built for our **Object-Oriented Programming (OOP)** course.
+
 ## Table of contents
 
 - [Gameplay overview](#gameplay-overview)
@@ -12,8 +14,8 @@ A two-player JavaFX board game built on a custom Java game engine. Two monsters 
 - [Data files](#data-files)
 - [Requirements](#requirements)
 - [Running it](#running-it)
-- [Running tests](#running-tests)
 - [Known constants](#known-constants)
+- [Team](#team)
 
 ## Gameplay overview
 
@@ -72,16 +74,16 @@ DoorDash/
 │   │   ├── cells/          # Cell, CardCell, DoorCell, MonsterCell, TransportCell, ConveyorBelt, ContaminationSock
 │   │   ├── monsters/       # Monster, Dasher, Dynamo, MultiTasker, Schemer
 │   │   ├── dataloader/     # DataLoader — reads cards.csv / cells.csv / monsters.csv
+│   │   ├── interfaces/     # CanisterModifier — shared interface for energy-changing effects
 │   │   └── exceptions/     # Custom checked exceptions (invalid moves, turns, CSV format, out-of-energy, etc.)
-│   ├── gui/                # JavaFX front end
-│   │   ├── MainGUI.java        # Application entry point, view switching
-│   │   ├── GameModel.java      # Game state exposed to the UI
-│   │   ├── GameController.java # Wires UI actions to engine logic
-│   │   ├── GameView.java       # Main board/gameplay screen
-│   │   ├── StartView.java      # Start/setup screen
-│   │   ├── CardsView.java      # Card reference/browser screen
-│   │   └── GameOverView.java   # End-of-game screen
-│   └── tests/               # JUnit test suites (Milestone2PublicTests, Milestone2PrivateTests)
+│   └── gui/                # JavaFX front end
+│       ├── MainGUI.java        # Application entry point, view switching
+│       ├── GameModel.java      # Game state exposed to the UI
+│       ├── GameController.java # Wires UI actions to engine logic
+│       ├── GameView.java       # Main board/gameplay screen
+│       ├── StartView.java      # Start/setup screen
+│       ├── CardsView.java      # Card reference/browser screen
+│       └── GameOverView.java   # End-of-game screen
 ├── cards.csv
 ├── cells.csv
 ├── monsters.csv
@@ -103,7 +105,6 @@ Special cell positions are also fixed in `Constants.java` (see below) — the CS
 
 - Java SE 8 (JDK 1.8) or later
 - [JavaFX SDK](https://openjfx.io/) — not bundled with modern JDKs, download separately and add to your build/run path
-- JUnit 4 (+ Hamcrest) — only needed to run the test suite
 
 ## Running it
 
@@ -117,10 +118,6 @@ Special cell positions are also fixed in `Constants.java` (see below) — the CS
 javac -d bin --module-path /path/to/javafx-sdk/lib --add-modules javafx.controls,javafx.fxml -cp src $(find src -name "*.java")
 java --module-path /path/to/javafx-sdk/lib --add-modules javafx.controls,javafx.fxml -cp bin game.gui.MainGUI
 ```
-
-## Running tests
-
-`game.tests` contains JUnit 4 suites (`Milestone2PublicTests`, `Milestone2PrivateTests`) covering the engine layer. Run them via Eclipse's built-in JUnit runner, or from the command line with JUnit 4 and Hamcrest on the classpath.
 
 ## Known constants
 
@@ -144,3 +141,9 @@ From `Constants.java` — useful for understanding balance and board geometry:
 
 - `bin/` (compiled `.class` output) is intentionally excluded from version control — see `.gitignore`. Rebuild locally after cloning.
 
+## Team
+
+- Maya Abdelrahman
+- Sarah Hany
+- Hana Shabayek
+- Rokaya Hussein
